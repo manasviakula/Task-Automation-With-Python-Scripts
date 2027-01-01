@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nexusGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8D5A8"/>
+      <stop offset="52%" stop-color="#D6B77A"/>
+      <stop offset="100%" stop-color="#A88B56"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121212" stroke="#493B27" stroke-width="1.5"/>
+  <path d="M32 12L50 32L32 52L14 32L32 12Z" stroke="url(#nexusGold)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M23 40V24L41 40V24" stroke="url(#nexusGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="12" r="2.2" fill="#E8D5A8"/>
+  <circle cx="32" cy="52" r="2.2" fill="#A88B56"/>
+</svg>
