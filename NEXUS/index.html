@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS — Accessible Intelligent File Automation Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/nexus-mark.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ active_page }}" data-focus-workspace="{{ 'true' if focus_workspace else 'false' }}">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb"></div>
+  </div>
+
+  <!-- Minimal Luxury Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand-link">
+        <img src="{{ url_for('static', filename='images/nexus-mark.svg') }}" alt="" class="brand-logo" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">NEXUS</span>
+          <span class="brand-sub">Accessible Intelligent File Automation Assistant</span>
+        </span>
+      </a>
+
+      <div class="nav-group">
+        <nav class="primary-nav" aria-label="Primary">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+          <ul id="primary-nav-list" class="nav-list">
+            <li><a href="{{ url_for('index') }}" class="nav-link" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+            <li><a href="{{ url_for('organize_page') }}" class="nav-link" {% if active_page == 'organize' %}aria-current="page"{% endif %}>Organize</a></li>
+            <li><a href="{{ url_for('activity_page') }}" class="nav-link" {% if active_page == 'activity' %}aria-current="page"{% endif %}>Activity</a></li>
+            <li><a href="{{ url_for('index') }}#about" class="nav-link">About</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="voice-header-btn" id="header-voice-btn" aria-label="Open NEXUS assistant" title="NEXUS Voice &amp; Text Assistant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+            <path d="M5 11a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="18" x2="12" y2="21"></line>
+            <line x1="9" y1="21" x2="15" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Automation Without Barriers</span>
+        </div>
+
+        <h1 class="hero-title">
+          File organization, made <span class="gold-text">effortless</span> for everyone.
+        </h1>
+
+        <p class="hero-subtitle">
+          Use your voice, type a command or simply click. NEXUS makes file organization accessible to everyone.
+        </p>
+      </div>
+    </section>
+
+    <!-- Three Equal Prominent Interaction Options -->
+    <section class="modes-section" aria-label="Choose how to interact with NEXUS">
+      <div class="container">
+        <div class="modes-grid">
+          <!-- A. TALK TO NEXUS -->
+          <article class="mode-card">
+            <span class="mode-card-letter">A · Voice Control</span>
+            <h2 class="mode-card-title">Talk to NEXUS</h2>
+            <p class="mode-card-desc">
+              Speak naturally to scan, preview, or organize files. Every spoken word and reply is also shown clearly as live captions.
+            </p>
+            <div class="talk-trigger-wrap">
+              <button type="button" class="hero-mic-btn" id="hero-mic-btn" aria-label="Start speaking to NEXUS">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                  <path d="M5 11a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="18" x2="12" y2="21"></line>
+                  <line x1="9" y1="21" x2="15" y2="21"></line>
+                </svg>
+              </button>
+              <span class="talk-trigger-meta">
+                <span class="talk-trigger-label" id="hero-mic-label">Tap to Speak</span>
+                <span class="talk-trigger-hint">Try: “Organize my files”</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- B. TYPE TO NEXUS -->
+          <article class="mode-card">
+            <span class="mode-card-letter">B · Text Commands</span>
+            <h2 class="mode-card-title">Type to NEXUS</h2>
+            <p class="mode-card-desc">
+              Prefer not to speak? Type any command directly — no microphone or audio required. Every response appears visually.
+            </p>
+            <form class="quick-type-form" id="quick-type-form">
+              <label for="quick-type-input" class="visually-hidden">Type a command for NEXUS</label>
+              <div class="quick-type-row">
+                <input
+                  type="text"
+                  id="quick-type-input"
+                  class="input-control"
+                  placeholder="Type “Organize my files”…"
+                  autocomplete="off"
+                >
+                <button type="submit" class="btn btn-primary btn-sm">Send</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- C. EXPLORE MANUALLY -->
+          <article class="mode-card">
+            <span class="mode-card-letter">C · Button Controls</span>
+            <h2 class="mode-card-title">Explore Manually</h2>
+            <p class="mode-card-desc">
+              Prefer clear buttons and keyboard navigation? Follow three guided steps: choose a folder, preview every move, and confirm.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="#workspace" class="btn btn-secondary btn-sm">Open Workspace</a>
+              <a href="{{ url_for('activity_page') }}" class="btn btn-ghost btn-sm">View Activity</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Accessible Assistant Interaction Panel (Voice + Text + Live Captions) -->
+    <section class="assistant-section" id="assistant-panel-section" aria-labelledby="assistant-heading">
+      <div class="container">
+        <div class="assistant-card">
+          <div class="assistant-header">
+            <div class="assistant-title-group">
+              <img src="{{ url_for('static', filename='images/nexus-mark.svg') }}" alt="" width="34" height="34">
+              <div>
+                <h2 id="assistant-heading" class="assistant-title">NEXUS Assistant</h2>
+                <p class="assistant-subtitle">Voice, text, and captions — fully synchronized</p>
+              </div>
+            </div>
+
+            <div class="assistant-controls-right">
+              <span class="status-pill" id="assistant-status-pill" data-status="READY" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="assistant-status-text">READY</span>
+              </span>
+
+              <button type="button" class="caption-toggle-btn" id="audio-toggle-btn" aria-pressed="true" aria-label="Toggle optional spoken replies">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                </svg>
+                <span id="audio-toggle-label">Spoken Audio: On</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="assistant-body">
+            <!-- Always-visible live speech caption bar for deaf / hard-of-hearing users -->
+            <div class="live-caption-bar" aria-live="polite">
+              <span class="live-caption-label">Live Caption</span>
+              <span class="live-caption-text" id="live-caption-text">Ready — speak, type a command, or select a folder below.</span>
+            </div>
+
+            <!-- Accessible Conversation Log -->
+            <div class="conversation-log" id="conversation-log" role="log" aria-live="polite" aria-label="Conversation with NEXUS">
+              <div class="msg msg-assistant">
+                <div class="msg-meta">
+                  <span>NEXUS</span>
+                  <span class="msg-source-tag">Caption</span>
+                </div>
+                <p>Hello! Welcome to NEXUS. You can speak, type a command, or use the manual buttons below. Try saying or typing “Organize my files.”</p>
+              </div>
+            </div>
+
+            <!-- Unified Input Row (Gold Mic + Text Input + Send Button) -->
+            <form class="composer-form" id="assistant-composer-form">
+              <button type="button" class="composer-mic-btn" id="composer-mic-btn" aria-label="Start voice recognition" title="Speak command">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                  <path d="M5 11a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="18" x2="12" y2="21"></line>
+                  <line x1="9" y1="21" x2="15" y2="21"></line>
+                </svg>
+              </button>
+
+              <div class="composer-input-wrap">
+                <label for="assistant-command-input" class="visually-hidden">Type a command for NEXUS</label>
+                <input
+                  type="text"
+                  id="assistant-command-input"
+                  class="input-control"
+                  placeholder="Type a command… (e.g., Organize my files, Scan my files, Help me)"
+                  autocomplete="off"
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-sm" id="assistant-send-btn">Send</button>
+            </form>
+
+            <!-- Suggested Accessible Commands -->
+            <div class="suggested-bar" role="group" aria-label="Suggested commands">
+              <span class="suggested-label">Suggested:</span>
+              <button type="button" class="voice-chip" data-cmd="Select a folder">Select a folder</button>
+              <button type="button" class="voice-chip" data-cmd="Scan my files">Scan my files</button>
+              <button type="button" class="voice-chip" data-cmd="Organize my files">Organize my files</button>
+              <button type="button" class="voice-chip" data-cmd="Organize my downloads">Organize my downloads</button>
+              <button type="button" class="voice-chip" data-cmd="Show my documents">Show my documents</button>
+              <button type="button" class="voice-chip" data-cmd="Show my recent activity">Show my recent activity</button>
+              <button type="button" class="voice-chip" data-cmd="How many files were organized?">Files organized?</button>
+              <button type="button" class="voice-chip" data-cmd="Generate a report">Generate a report</button>
+              <button type="button" class="voice-chip" data-cmd="Help me">Help me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manual 3-Step Automation Workspace -->
+    <section class="workspace-section" id="workspace" aria-labelledby="workspace-heading">
+      <div class="container">
+        <div class="section-header" style="margin-block-end: 26px;">
+          <h2 id="workspace-heading" class="section-title" style="font-size: clamp(1.75rem, 3vw, 2.3rem);">Manual Workspace</h2>
+          <p class="section-desc">Simple three-step button controls connected to the exact same Python automation engine.</p>
+        </div>
+
+        <div class="workspace-card">
+          <div class="steps-bar" aria-label="Organization steps">
+            <div class="step-item {% if session_state.has_folder %}is-done{% else %}is-active{% endif %}" id="step-1">
+              <span class="step-num">1</span>
+              <span class="step-label-group">
+                <span class="step-kicker">Step 1</span>
+                <span class="step-title">Select your folder</span>
+              </span>
+            </div>
+            <div class="step-item {% if session_state.has_preview %}is-done{% elif session_state.has_folder %}is-active{% endif %}" id="step-2">
+              <span class="step-num">2</span>
+              <span class="step-label-group">
+                <span class="step-kicker">Step 2</span>
+                <span class="step-title">Preview your files</span>
+              </span>
+            </div>
+            <div class="step-item {% if session_state.has_preview %}is-active{% endif %}" id="step-3">
+              <span class="step-num">3</span>
+              <span class="step-label-group">
+                <span class="step-kicker">Step 3</span>
+                <span class="step-title">Confirm and organize</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="folder-zone {% if session_state.has_folder %}is-selected{% endif %}" id="folder-zone">
+            <div class="folder-info">
+              <div class="folder-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"></path>
+                </svg>
+              </div>
+              <div class="folder-meta">
+                <p class="folder-status-label" id="folder-status-label">
+                  {% if session_state.has_folder %}Selected Workspace{% else %}No Folder Selected{% endif %}
+                </p>
+                <p class="folder-name" id="folder-name">
+                  {% if session_state.has_folder %}{{ session_state.folder_name }}{% else %}Choose a folder on your computer{% endif %}
+                </p>
+                <p class="folder-path" id="folder-path">
+                  {% if session_state.has_folder %}
+                    {{ session_state.folder_path }}
+                  {% else %}
+                    NEXUS runs locally and only accesses the folder you explicitly select.
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+
+            <button type="button" class="manual-link-btn" id="open-manual-folder-btn">
+              Enter path instead
+            </button>
+          </div>
+
+          <div class="workspace-actions">
+            <button type="button" class="btn btn-secondary" id="select-folder-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v2"></path>
+                <path d="M3 11h18l-2 8H5l-2-8Z"></path>
+              </svg>
+              <span>Select Folder</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="scan-files-btn" {% if not session_state.has_folder %}disabled{% endif %}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <span>Scan Files</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="preview-org-btn" {% if not session_state.has_preview %}disabled{% endif %}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+                <circle cx="12" cy="12" r="2.8"></circle>
+              </svg>
+              <span>Preview Organization</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" id="organize-files-btn" {% if not session_state.has_folder %}disabled{% endif %}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1L12 3Z"></path>
+              </svg>
+              <span>Organize Files</span>
+            </button>
+          </div>
+
+          <div class="workspace-feedback" id="workspace-feedback" role="status" aria-live="polite" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <circle cx="12" cy="16" r="0.6" fill="currentColor"></circle>
+            </svg>
+            <span id="workspace-feedback-text"></span>
+          </div>
+
+          <div class="inline-scan-summary" id="inline-scan-summary" {% if not session_state.preview_summary %}hidden{% endif %}>
+            <div class="summary-row">
+              <h3 class="summary-heading">Scan Complete — Awaiting Your Confirmation</h3>
+              <div class="summary-counts">
+                <span>Detected: <strong id="scan-total">{{ session_state.preview_summary.total_files if session_state.preview_summary else 0 }}</strong></span>
+                <span>Supported: <strong id="scan-supported">{{ session_state.preview_summary.supported_files if session_state.preview_summary else 0 }}</strong></span>
+                <span>Others: <strong id="scan-unknown">{{ session_state.preview_summary.unknown_files if session_state.preview_summary else 0 }}</strong></span>
+              </div>
+            </div>
+            <div class="category-pills" id="inline-category-pills">
+              {% if session_state.preview_summary %}
+                {% for cat, count in session_state.preview_summary.category_counts.items() %}
+                  <span class="cat-pill">
+                    <span>{{ cat }}</span>
+                    <span class="cat-pill-count">{{ count }}</span>
+                  </span>
+                {% endfor %}
+              {% endif %}
+            </div>
+          </div>
+
+          <p class="workspace-note">
+            Files are never deleted, overwritten, or moved without your explicit confirmation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessibility & Overview Section -->
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>About NEXUS</span>
+          </div>
+          <h2 id="about-heading" class="section-title">Designed so nobody is left out.</h2>
+          <p class="section-desc">
+            Accessibility is built into the core of NEXUS — whether you communicate by voice, text, keyboard, or touch.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path>
+              </svg>
+            </div>
+            <h3 class="pillar-title">Captions &amp; Text First</h3>
+            <p class="pillar-text">
+              Every spoken prompt and assistant reply is shown visually in text with clear status indicators — nothing important ever relies on sound alone.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="pillar-title">Local &amp; Permission-Based</h3>
+            <p class="pillar-text">
+              NEXUS runs locally on your computer with Flask and Python. It only accesses the folder you explicitly select, keeps subfolders untouched, and never overwrites duplicates.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+              </svg>
+            </div>
+            <h3 class="pillar-title">Keyboard &amp; Screen-Reader Ready</h3>
+            <p class="pillar-text">
+              High contrast ivory-on-black typography, ARIA live regions, large readable controls, and visible gold focus rings make every step effortless to navigate.
+            </p>
+          </article>
+        </div>
+
+        <div class="categories-strip" aria-label="Supported file categories">
+          <span class="categories-strip-label">Smart Categories:</span>
+          <span class="ext-tag"><strong>Images</strong> · .jpg .png .gif .svg .webp</span>
+          <span class="ext-tag"><strong>Documents</strong> · .pdf .doc .docx .txt .ppt</span>
+          <span class="ext-tag"><strong>Spreadsheets</strong> · .csv .xlsx .xls</span>
+          <span class="ext-tag"><strong>Videos</strong> · .mp4 .mkv .avi .mov</span>
+          <span class="ext-tag"><strong>Audio</strong> · .mp3 .wav .aac</span>
+          <span class="ext-tag"><strong>Code</strong> · .py .java .js .html .css .cpp</span>
+          <span class="ext-tag"><strong>Archives</strong> · .zip .rar .7z</span>
+          <span class="ext-tag"><strong>Others</strong> · Remaining files</span>
+        </div>
+
+        <div class="accessibility-banner">
+          <span><strong>Architecture Note:</strong> This app runs locally via Python Flask. Standard browsers cannot send unrestricted disk paths to remote servers — your folders are selected strictly with your explicit permission.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><span class="footer-brand">NEXUS</span> · Automation Without Barriers</span>
+      <span>Built with Python, Flask, SQLite &amp; Web Speech API · Local &amp; Private</span>
+    </div>
+  </footer>
+
+  <!-- Native Dialog: Optional Manual Local Folder Path -->
+  <dialog id="manual-folder-dialog" class="nexus-dialog" aria-labelledby="manual-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="manual-dialog-title" class="dialog-title">Enter Folder Path</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-desc">
+        Paste the full path of a specific folder on this computer. Drive roots, system folders, and the NEXUS app directory are protected.
+      </p>
+      <form id="manual-folder-form">
+        <label for="manual-folder-input" class="dialog-label">Folder Path</label>
+        <input
+          type="text"
+          id="manual-folder-input"
+          class="input-control"
+          placeholder="Example: C:\Users\Name\Downloads\MessyFolder"
+          autocomplete="off"
+          required
+        >
+        <p id="manual-folder-error" class="dialog-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="manual-folder-submit">Use Folder</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Floating Quick Assistant Trigger (scrolls to panel on home) -->
+  <button type="button" class="voice-fab" id="voice-fab" aria-label="Jump to NEXUS Voice and Text Assistant">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+      <path d="M5 11a7 7 0 0 0 14 0"></path>
+      <line x1="12" y1="18" x2="12" y2="21"></line>
+      <line x1="9" y1="21" x2="15" y2="21"></line>
+    </svg>
+  </button>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    window.NEXUS_INITIAL_STATE = {{ session_state | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
